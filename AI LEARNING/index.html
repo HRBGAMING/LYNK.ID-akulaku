@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>akulaku - Video Editing & Digital Design</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0a0e27 0%, #1a1f3a 100%);
+            color: #e0e0e0;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Header & Navigation */
+        header {
+            background: rgba(15, 15, 35, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1.5rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(100, 200, 255, 0.2);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #64c8ff 0%, #a78bfa 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #e0e0e0;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        nav a:hover {
+            color: #64c8ff;
+            text-shadow: 0 0 10px rgba(100, 200, 255, 0.5);
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* Hero Section */
+        .hero {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: calc(100vh - 80px);
+            gap: 4rem;
+            flex-wrap: wrap;
+            padding: 2rem 0;
+        }
+
+        .hero-content {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, #64c8ff 0%, #a78bfa 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1.2;
+        }
+
+        .hero-content p {
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+            color: #b0b0b0;
+            line-height: 1.6;
+        }
+
+        .highlight {
+            color: #64c8ff;
+            font-weight: 600;
+        }
+
+        /* Profile Photo Section */
+        .profile-section {
+            flex: 1;
+            min-width: 300px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .profile-box {
+            width: 300px;
+            height: 300px;
+            background: linear-gradient(135deg, rgba(100, 200, 255, 0.2) 0%, rgba(167, 139, 250, 0.2) 100%);
+            border: 2px solid #64c8ff;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 40px rgba(100, 200, 255, 0.3);
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .profile-box:hover {
+            box-shadow: 0 0 60px rgba(100, 200, 255, 0.5);
+            transform: translateY(-10px);
+            border-color: #a78bfa;
+        }
+
+        .profile-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 18px;
+            display: none;
+        }
+
+        .profile-box.active img {
+            display: block;
+        }
+
+        .profile-placeholder {
+            text-align: center;
+            color: #64c8ff;
+        }
+
+        .profile-placeholder svg {
+            width: 80px;
+            height: 80px;
+            opacity: 0.6;
+            margin-bottom: 1rem;
+        }
+
+        .profile-placeholder p {
+            font-size: 1rem;
+            color: #64c8ff;
+        }
+
+        /* Services Section */
+        .services {
+            padding: 5rem 0;
+            background: rgba(20, 20, 50, 0.5);
+            margin: 5rem 0;
+            border-top: 1px solid rgba(100, 200, 255, 0.2);
+            border-bottom: 1px solid rgba(100, 200, 255, 0.2);
+        }
+
+        .services-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            background: linear-gradient(135deg, #64c8ff 0%, #a78bfa 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .service-card {
+            background: linear-gradient(135deg, rgba(100, 200, 255, 0.1) 0%, rgba(167, 139, 250, 0.1) 100%);
+            border: 1px solid rgba(100, 200, 255, 0.3);
+            border-radius: 15px;
+            padding: 2rem;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .service-card:hover {
+            box-shadow: 0 0 30px rgba(100, 200, 255, 0.4);
+            transform: translateY(-10px);
+            border-color: #64c8ff;
+        }
+
+        .service-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .service-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            color: #64c8ff;
+        }
+
+        .service-card p {
+            color: #b0b0b0;
+            line-height: 1.6;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            padding: 5rem 0;
+            text-align: center;
+        }
+
+        .cta-section h2 {
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            background: linear-gradient(135deg, #64c8ff 0%, #a78bfa 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: linear-gradient(135deg, #64c8ff 0%, #a78bfa 100%);
+            color: #0a0e27;
+            padding: 1.2rem 3rem;
+            font-size: 1.1rem;
+            font-weight: 700;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 30px rgba(100, 200, 255, 0.5);
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .cta-button:hover {
+            box-shadow: 0 0 50px rgba(100, 200, 255, 0.8);
+            transform: scale(1.05);
+        }
+
+        .cta-button:active {
+            transform: scale(0.98);
+        }
+
+        /* Stats Section */
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 2rem;
+            background: rgba(100, 200, 255, 0.1);
+            border-radius: 15px;
+            border: 1px solid rgba(100, 200, 255, 0.2);
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #64c8ff;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            color: #b0b0b0;
+        }
+
+        /* Footer */
+        footer {
+            background: rgba(10, 10, 25, 0.95);
+            border-top: 1px solid rgba(100, 200, 255, 0.2);
+            padding: 2rem;
+            text-align: center;
+            margin-top: 5rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .social-links a {
+            color: #64c8ff;
+            text-decoration: none;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .social-links a:hover {
+            color: #a78bfa;
+            text-shadow: 0 0 10px rgba(100, 200, 255, 0.5);
+        }
+
+        .footer-text {
+            color: #808080;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+
+            nav ul {
+                gap: 1rem;
+            }
+
+            nav a {
+                font-size: 0.9rem;
+            }
+
+            .profile-box {
+                width: 250px;
+                height: 250px;
+            }
+
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero {
+                gap: 2rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-content h1 {
+                font-size: 1.8rem;
+            }
+
+            .hero-content p {
+                font-size: 0.9rem;
+            }
+
+            .cta-button {
+                padding: 1rem 2rem;
+                font-size: 0.95rem;
+            }
+
+            .profile-box {
+                width: 200px;
+                height: 200px;
+            }
+
+            nav ul {
+                gap: 0.5rem;
+                font-size: 0.85rem;
+            }
+        }
+
+        /* Animations */
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+
+        .float-animation {
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes glow {
+            0%, 100% {
+                box-shadow: 0 0 20px rgba(100, 200, 255, 0.3);
+            }
+            50% {
+                box-shadow: 0 0 40px rgba(100, 200, 255, 0.6);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Header -->
+    <header>
+        <nav>
+            <div class="logo">BPA Studio</div>
+            <ul>
+                <li><a href="#home">Beranda</a></li>
+                <li><a href="#services">Layanan</a></li>
+                <li><a href="#portfolio">Portofolio</a></li>
+                <li><a href="#contact">Kontak</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Main Container -->
+    <main class="container">
+        <!-- Hero Section -->
+        <section class="hero" id="home">
+            <div class="hero-content">
+                <h1>Halo! Saya <span class="highlight">Bryan Pandu A.</span></h1>
+                <p>
+                    Seorang siswa SMA dari Jember yang passionate dalam dunia <span class="highlight">video editing</span> dan <span class="highlight">desain digital</span>. 
+                    Saya adalah kreator di balik akun TikTok <span class="highlight">@akulaku</span> dengan fokus pada konten yang kreatif dan inovatif
+                .
+                </p>
+                <p style="color: #b0b0b0; margin-bottom: 1rem;">
+                    Email: <a href="mailto:akulaku" style="color: #64c8ff; text-decoration: none;">akulaku</a>
+                </p>
+                <p style="color: #64c8ff; margin-bottom: 2rem;">
+                    ✨ Menghadirkan solusi editing dan desain yang membuat konten Anda menonjol
+                </p>
+                <button class="cta-button" onclick="window.location.href='https://lynk.id/akulakuuuu';">Pesan Jasa di Lynk.id</button>
+            </div>
+
+            <div class="profile-section">
+                <div class="profile-box float-animation" id="profileBox">
+                    <div class="profile-placeholder">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+                        </svg>
+                        <p>Tambah Foto Profil</p>
+                    </div>
+                    <img id="profileImg" src="" alt="Foto Profil Bryan Pandu A.">
+                </div>
+            </div>
+        </section>
+
+        <!-- Stats Section -->
+        <section class="stats">
+            <div class="stat-item">
+                <div class="stat-number">100+</div>
+                <div class="stat-label">Video Diedit</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">50+</div>
+                <div class="stat-label">Template Desain</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">1000+</div>
+                <div class="stat-label">Followers TikTok</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">98%</div>
+                <div class="stat-label">Kepuasan Klien</div>
+            </div>
+        </section>
+
+        <!-- Services Section -->
+        <section class="services" id="services">
+            <h2 class="services-title">Layanan Unggulan</h2>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">🎬</div>
+                    <h3>Editing Video Pendek</h3>
+                    <p>
+                        Saya menawarkan jasa editing video berkualitas tinggi untuk TikTok, Instagram Reels, dan platform social media lainnya. 
+                        Dengan efek menarik dan transisi smooth yang membuat konten Anda viral-worthy!
+                    </p>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">🎨</div>
+                    <h3>Template Desain</h3>
+                    <p>
+                        Penjualan template desain profesional untuk Canva dan software desain lainnya. 
+                        Berbagai pilihan template untuk poster, thumbnail, banner, dan konten visual lainnya.
+                    </p>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">✨</div>
+                    <h3>Konsultasi Konten</h3>
+                    <p>
+                        Dapatkan saran dan tips dari saya tentang cara membuat konten yang menarik, trending, 
+                        dan efektif untuk meningkatkan engagement di platform digital Anda.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Section -->
+        <section class="cta-section" id="contact">
+            <h2>Siap Memulai Proyek Anda?</h2>
+            <p style="color: #b0b0b0; margin-bottom: 2rem; font-size: 1.1rem;">
+                Hubungi saya sekarang melalui Lynk.id untuk paket dan harga terbaik
+            </p>
+            <button class="cta-button" onclick="window.location.href='https://lynk.id/akulakuuuu';">Pesan Jasa di Lynk.id</button>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="footer-content">
+            <div class="social-links">
+                <a href="https://tiktok.com/@akulaku" target="_blank">TikTok @akulaku</a>
+                <a href="https://instagram.com/akulaku" target="_blank">Instagram @akulaku</a>
+                <a href="https://twitter.com/akulaku" target="_blank">Twitter @akulaku</a>
+                <a href="https://lynk.id/akulaku" target="_blank">Lynk.id</a>
+            </div>
+            <p class="footer-text">
+                © 2024 Bryan Pandu A. - Video Editing & Digital Design Specialist
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // Profile box click handler (untuk menambah foto nanti)
+        const profileBox = document.getElementById('profileBox');
+        const profileImg = document.getElementById('profileImg');
+
+        profileBox.addEventListener('click', function() {
+            const fileInput = document.createElement('input');
+            fileInput.type = 'file';
+            fileInput.accept = 'image/*';
+            fileInput.addEventListener('change', function(e) {
+                const file = e.target.files[0];
+                if (file) {
+                    const reader = new FileReader();
+                    reader.onload = function(event) {
+                        profileImg.src = event.target.result;
+                        profileBox.classList.add('active');
+                    };
+                    reader.readAsDataURL(file);
+                }
+            });
+            fileInput.click();
+        });
+
+        // Smooth scroll untuk link navigasi
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
